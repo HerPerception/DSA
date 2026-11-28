@@ -15,3 +15,18 @@ func plusOne(digits []int) []int {
     }
     return digits
 }
+
+// Second implementation. 0ms runtime and 4.76MB memory use.
+func plusOne(digits []int) []int {
+    for i := len(digits)-1; i >= 0; i-- {
+        if digits[i] < 9 {
+            digits[i] += 1
+            return digits
+        } else {
+            digits[i] = 0
+        }
+    }  
+    newDigits := make([]int, len(digits)+1)
+    newDigits[0] = 1
+    return newDigits
+}
