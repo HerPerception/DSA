@@ -20,3 +20,18 @@ func mySqrt(x int) int {
 
 	return int(guess)
 }
+
+
+// Second implementation. 0ms runtime and 4.67MB memory use.
+func mySqrt(x int) int {
+	if x <= 0 {
+		return 0
+	}
+
+	guess := x
+	for guess*guess > x {
+		guess = (guess + x/guess) / 2
+	}
+
+	return guess
+}
