@@ -1,4 +1,4 @@
-// First implementation. 1ms runtime and 19.2Mb memory use.
+# First implementation. 1ms runtime and 19.2Mb memory use.
 class Solution:
     def firstMatchingIndex(self, s: str) -> int:
         i = 0
