@@ -1,4 +1,6 @@
+#=============================================
 # First implementation. Did not pass all the test cases. Logic is mine but implementation was AI assisted.
+#=============================================
 class Solution:
     def validArrangement(self, pairs: list[list[int]]) -> list[list[int]]:
         result = []
@@ -30,9 +32,9 @@ class Solution:
         return result
 
 
-==============================================
+#==============================================
 Second implementation. AI assisted.
-==============================================
+#=============================================
 class Solution:
     def validArrangement(self, pairs: list[list[int]]) -> list[list[int]]:
         graph = {}
