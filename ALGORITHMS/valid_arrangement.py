@@ -28,3 +28,53 @@ class Solution:
                     break
 
         return result
+
+
+==============================================
+Second implementation. AI assisted.
+==============================================
+class Solution:
+    def validArrangement(self, pairs: list[list[int]]) -> list[list[int]]:
+        graph = {}
+        in_deg = {}
+        out_deg = {}
+
+        for u, v in pairs:
+            if u not in graph:
+                graph[u] = []
+            graph[u].append(v)
+            out_deg[u] = out_deg.get(u, 0) + 1
+            in_deg[v] = in_deg.get(v, 0) + 1
+            if v not in graph:
+                graph[v] = []
+            if v not in out_deg:
+                out_deg[v] = 0
+            if u not in in_deg:
+                in_deg[u] = 0
+
+        # Start node: out - in == 1, else pairs[0][0]
+        start = pairs[0][0]
+        for node in out_deg:
+            if out_deg[node] - in_deg.get(node, 0) == 1:
+                start = node
+                break
+
+        # Your loop idea, but with stack for backtracking
+        stack = [start]
+        path = []
+
+        while stack:
+            node = stack[-1]
+            if graph[node]:
+                nxt = graph[node].pop()
+                stack.append(nxt)
+            else:
+                path.append(stack.pop())
+
+        path.reverse()
+
+        result = []
+        for i in range(len(path) - 1):
+            result.append([path[i], path[i+1]])
+
+        return result
