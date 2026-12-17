@@ -73,4 +73,47 @@ class Solution:
         return max_len
 
 #==========================================================================================
+# Second implementation. AI assisted. 692ms runtime and 35.60MB memory use.
 #==========================================================================================
+
+class Solution:
+    def longestArithmetic(self, nums: List[int]) -> int:
+        n = len(nums)
+        if n <= 3:
+            return n
+            
+        def solve_pass(arr: List[int]) -> int:
+            best = 3
+            curr_len = 2
+            diff = arr[1] - arr[0]
+            replaced = False
+            drop_idx = -1
+            prev_val = arr[1]
+            
+            i = 2
+            while i < len(arr):
+                expected = prev_val + diff
+                if arr[i] == expected:
+                    curr_len += 1
+                    prev_val = arr[i]
+                    i += 1
+                else:
+                    if not replaced:
+                        replaced = True
+                        drop_idx = i
+                        curr_len += 1
+                        prev_val = expected
+                        i += 1
+                    else:
+                        best = max(best, curr_len)
+                        # Rewind to the pair ending at drop_idx so no valid start is skipped
+                        curr_len = 2
+                        diff = arr[drop_idx] - arr[drop_idx - 1]
+                        prev_val = arr[drop_idx]
+                        replaced = False
+                        i = drop_idx + 1
+                        
+            return max(best, curr_len)
+
+        return max(solve_pass(nums), solve_pass(nums[::-1]))
+
