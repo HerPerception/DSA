@@ -18,7 +18,7 @@ func missingNumber(nums []int) int {
 }
 
 
-// Second implementation using a book map. 10s runtime and 9.2MB memory use.
+// Second implementation using a bool map. 10s runtime and 9.2MB memory use.
 func missingNumber(nums []int) int {
     numsMap := make(map[int]bool)
     for _, num := range nums {
@@ -34,3 +34,7 @@ func missingNumber(nums []int) int {
     }
     return 0
 }
+
+/*=============================================
+First implementation using a preallocated slice seemed more efficient. I would research more on why this is so.
+=============================================*/
