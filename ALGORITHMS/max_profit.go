@@ -94,3 +94,27 @@ func maxProfit3(prices []int) int {
 	}
 	return maxProfit
 }
+
+
+// Another implementation. AI assistance. 0ms runtime and 11MB memory use.
+package main
+
+// 
+func maxProfit(prices []int) int {
+	if len(prices) == 0 {
+		return 0
+	}
+
+	minPrice := prices[0]
+	maxProfit := 0
+
+	for _, price := range prices {
+		if price < minPrice {
+			minPrice = price
+		} else if price-minPrice > maxProfit {
+			maxProfit = price - minPrice
+		}
+	}
+
+	return maxProfit
+}
